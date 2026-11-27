@@ -1,0 +1,471 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user fitness profile, goals, blueprint, and progression stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name (1-60 chars)." },
+        "photoUrl": { "type": "string", "description": "Optional profile avatar URL." },
+        "fitnessGoal": { "type": "string", "enum": ["build_muscle", "lose_fat", "endurance", "stay_active"] },
+        "ageRange": { "type": "string", "enum": ["18-24", "25-34", "35-44", "45-54", "55+"] },
+        "activityLevel": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "dietPreference": { "type": "string", "enum": ["non_veg", "vegetarian", "vegan", "eggetarian"] },
+        "cuisinePreference": { "type": "string", "enum": ["indian", "international", "both"] },
+        "equipment": { "type": "array", "description": "Available workout equipment (up to 15)." },
+        "workoutPreferences": { "type": "array", "description": "Preferred workout modalities (up to 15)." },
+        "weightKg": { "type": "number", "description": "Optional body weight in kg (25-300)." },
+        "dailyCalorieTarget": { "type": "integer", "description": "Estimated daily calorie target (1000-6000)." },
+        "dailyProteinTargetG": { "type": "integer", "description": "Estimated daily protein target in grams (30-400)." },
+        "dailyWaterTargetMl": { "type": "integer", "description": "Daily hydration goal in ml (500-8000)." },
+        "sleepTargetHours": { "type": "number", "description": "Daily sleep target in hours (4-12)." },
+        "dailyScheduleNote": { "type": "string", "description": "User daily schedule note." },
+        "sleepRoutineNote": { "type": "string", "description": "User sleep routine note." },
+        "blueprintSummary": { "type": "string", "description": "AI-generated My Blueprint wellness summary." },
+        "xp": { "type": "integer", "description": "Total Fitness Quest XP." },
+        "level": { "type": "integer", "description": "Current Fitness Quest level." },
+        "streakDays": { "type": "integer", "description": "Current active streak in days." },
+        "profilePublic": { "type": "boolean", "description": "Whether the user opts into the public Social Arena." },
+        "onboardingDone": { "type": "boolean", "description": "Whether initial onboarding has been completed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on write." }
+      },
+      "required": [
+        "userId", "displayName", "fitnessGoal", "ageRange", "activityLevel",
+        "dietPreference", "cuisinePreference", "equipment", "workoutPreferences",
+        "weightKg", "dailyCalorieTarget", "dailyProteinTargetG", "dailyWaterTargetMl",
+        "sleepTargetHours", "dailyScheduleNote", "sleepRoutineNote", "blueprintSummary",
+        "xp", "level", "streakDays", "profilePublic", "onboardingDone",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "Completed or scheduled workout session for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["gym", "home", "bodyweight", "dumbbell", "strength", "cardio", "hiit", "yoga", "stretching", "mobility"] },
+        "durationMin": { "type": "integer" },
+        "caloriesBurned": { "type": "integer" },
+        "difficulty": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "exercisesCount": { "type": "integer" },
+        "notes": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "dateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "durationMin", "caloriesBurned", "difficulty", "exercisesCount", "completed", "dateKey", "createdAt", "updatedAt"]
+    },
+    "MealLog": {
+      "title": "MealLog",
+      "description": "Logged food or protein shake entry with macro estimates.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "mealType": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snack", "shake"] },
+        "calories": { "type": "integer" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "fiberG": { "type": "number" },
+        "servingDesc": { "type": "string" },
+        "aiEstimated": { "type": "boolean" },
+        "dateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "mealType", "calories", "proteinG", "carbsG", "fatG", "fiberG", "servingDesc", "aiEstimated", "dateKey", "createdAt", "updatedAt"]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily hydration, steps, adaptive readiness check-in, weight, and habit completion.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "waterMl": { "type": "integer" },
+        "stepsCount": { "type": "integer" },
+        "sleepQuality": { "type": "integer" },
+        "energyLevel": { "type": "integer" },
+        "moodScore": { "type": "integer" },
+        "sorenessLevel": { "type": "integer" },
+        "stressLevel": { "type": "integer" },
+        "readinessScore": { "type": "integer" },
+        "readinessLabel": { "type": "string" },
+        "weightKg": { "type": "number" },
+        "completedHabits": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "waterMl", "stepsCount", "sleepQuality", "energyLevel", "moodScore", "sorenessLevel", "stressLevel", "readinessScore", "readinessLabel", "completedHabits", "createdAt", "updatedAt"]
+    },
+    "HabitItem": {
+      "title": "HabitItem",
+      "description": "User daily wellness habit definition.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "xpReward": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "xpReward", "createdAt", "updatedAt"]
+    },
+    "PersonalRecord": {
+      "title": "PersonalRecord",
+      "description": "Personal exercise performance record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "exerciseName": { "type": "string" },
+        "valueDisplay": { "type": "string" },
+        "numericValue": { "type": "number" },
+        "unit": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "exerciseName", "valueDisplay", "numericValue", "unit", "createdAt", "updatedAt"]
+    },
+    "SavedRecipe": {
+      "title": "SavedRecipe",
+      "description": "Saved or AI-generated high-protein recipe or protein shake.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "prepMin": { "type": "integer" },
+        "cookMin": { "type": "integer" },
+        "proteinG": { "type": "number" },
+        "calories": { "type": "integer" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "ingredients": { "type": "array" },
+        "steps": { "type": "array" },
+        "safetyNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "prepMin", "cookMin", "proteinG", "calories", "carbsG", "fatG", "ingredients", "steps", "createdAt", "updatedAt"]
+    },
+    "ArenaProfile": {
+      "title": "ArenaProfile",
+      "description": "Opt-in non-PII public leaderboard entry for Social Fitness Arena.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "fitnessGoal": { "type": "string" },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "workoutsCount": { "type": "integer" },
+        "latestMilestone": { "type": "string" },
+        "arenaVisible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "fitnessGoal", "xp", "level", "streakDays", "workoutsCount", "latestMilestone", "arenaVisible", "createdAt", "updatedAt"]
+    },
+    "StoreVendor": {
+      "title": "StoreVendor",
+      "description": "FitSphere Store verified or registered nutrition/meal seller.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "specialty": { "type": "string" },
+        "deliveryEstimate": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "ratingAvg": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "description", "specialty", "deliveryEstimate", "verified", "ratingAvg", "createdAt", "updatedAt"]
+    },
+    "StoreProduct": {
+      "title": "StoreProduct",
+      "description": "Protein supplement, snack, creatine, shaker, or nutrition product in FitSphere Store.",
+      "type": "object",
+      "properties": {
+        "vendorId": { "type": "string" },
+        "vendorOwnerUid": { "type": "string" },
+        "vendorName": { "type": "string" },
+        "vendorVerified": { "type": "boolean" },
+        "name": { "type": "string" },
+        "brand": { "type": "string" },
+        "category": { "type": "string", "enum": ["whey_protein", "whey_isolate", "plant_protein", "soy_protein", "casein_protein", "protein_bars", "protein_snacks", "creatine", "shaker_bottles", "accessories"] },
+        "description": { "type": "string" },
+        "priceInr": { "type": "integer" },
+        "mrpInr": { "type": "integer" },
+        "servingSize": { "type": "string" },
+        "proteinPerServingG": { "type": "number" },
+        "caloriesPerServing": { "type": "integer" },
+        "ingredients": { "type": "array" },
+        "allergens": { "type": "array" },
+        "availableSizes": { "type": "array" },
+        "vegetarian": { "type": "boolean" },
+        "vegan": { "type": "boolean" },
+        "safetyNotice": { "type": "string" },
+        "foodAlternativeTip": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "stockCount": { "type": "integer" },
+        "available": { "type": "boolean" },
+        "ratingAvg": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["vendorId", "vendorOwnerUid", "vendorName", "vendorVerified", "name", "brand", "category", "description", "priceInr", "mrpInr", "servingSize", "proteinPerServingG", "caloriesPerServing", "ingredients", "allergens", "availableSizes", "vegetarian", "vegan", "safetyNotice", "foodAlternativeTip", "imageKey", "stockCount", "available", "ratingAvg", "reviewCount", "createdAt", "updatedAt"]
+    },
+    "StoreMeal": {
+      "title": "StoreMeal",
+      "description": "Ready-to-order healthy high-protein meal in FitSphere Store.",
+      "type": "object",
+      "properties": {
+        "vendorId": { "type": "string" },
+        "vendorOwnerUid": { "type": "string" },
+        "vendorName": { "type": "string" },
+        "vendorVerified": { "type": "boolean" },
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "post_workout", "snacks", "chicken", "fish", "egg", "paneer", "vegetarian", "vegan", "salad_bowl", "combo"] },
+        "description": { "type": "string" },
+        "ingredients": { "type": "array" },
+        "allergens": { "type": "array" },
+        "proteinG": { "type": "number" },
+        "calories": { "type": "integer" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "priceInr": { "type": "integer" },
+        "portionSize": { "type": "string" },
+        "prepDetails": { "type": "string" },
+        "deliveryEstimate": { "type": "string" },
+        "vegetarian": { "type": "boolean" },
+        "vegan": { "type": "boolean" },
+        "cuisine": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "stockCount": { "type": "integer" },
+        "available": { "type": "boolean" },
+        "ratingAvg": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["vendorId", "vendorOwnerUid", "vendorName", "vendorVerified", "name", "category", "description", "ingredients", "allergens", "proteinG", "calories", "carbsG", "fatG", "priceInr", "portionSize", "prepDetails", "deliveryEstimate", "vegetarian", "vegan", "cuisine", "imageKey", "stockCount", "available", "ratingAvg", "reviewCount", "createdAt", "updatedAt"]
+    },
+    "StoreReview": {
+      "title": "StoreReview",
+      "description": "Verified customer rating and review on a product or meal.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "targetId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["product", "meal"] },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "verifiedBuyer": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "targetId", "targetType", "rating", "comment", "verifiedBuyer", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "User shopping cart line item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["product", "meal", "bundle"] },
+        "title": { "type": "string" },
+        "variantLabel": { "type": "string" },
+        "vendorId": { "type": "string" },
+        "vendorOwnerUid": { "type": "string" },
+        "vendorName": { "type": "string" },
+        "unitPriceInr": { "type": "integer" },
+        "proteinG": { "type": "number" },
+        "calories": { "type": "integer" },
+        "quantity": { "type": "integer" },
+        "imageKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemId", "itemType", "title", "variantLabel", "vendorId", "vendorOwnerUid", "vendorName", "unitPriceInr", "proteinG", "calories", "quantity", "imageKey", "createdAt", "updatedAt"]
+    },
+    "DeliveryAddress": {
+      "title": "DeliveryAddress",
+      "description": "Private user delivery address (strictly owner-isolated).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "streetLine": { "type": "string" },
+        "city": { "type": "string" },
+        "pincode": { "type": "string" },
+        "defaultAddress": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "label", "fullName", "phone", "streetLine", "city", "pincode", "defaultAddress", "createdAt", "updatedAt"]
+    },
+    "StoreFavorite": {
+      "title": "StoreFavorite",
+      "description": "User saved favorite product, meal, or bundle.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["product", "meal", "bundle"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "priceInr": { "type": "integer" },
+        "proteinG": { "type": "number" },
+        "imageKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemId", "itemType", "title", "subtitle", "priceInr", "proteinG", "imageKey", "createdAt", "updatedAt"]
+    },
+    "StoreSubscription": {
+      "title": "StoreSubscription",
+      "description": "User optional repeat-order schedule with explicit consent and transparent pricing.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "itemId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["product", "meal", "bundle"] },
+        "variantLabel": { "type": "string" },
+        "vendorId": { "type": "string" },
+        "vendorName": { "type": "string" },
+        "frequency": { "type": "string", "enum": ["weekly", "biweekly", "monthly"] },
+        "quantity": { "type": "integer" },
+        "pricePerDeliveryInr": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "paused", "cancelled"] },
+        "nextDeliveryDateKey": { "type": "string" },
+        "confirmedConsent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "itemId", "itemType", "variantLabel", "vendorId", "vendorName", "frequency", "quantity", "pricePerDeliveryInr", "status", "nextDeliveryDateKey", "confirmedConsent", "createdAt", "updatedAt"]
+    },
+    "StoreOrder": {
+      "title": "StoreOrder",
+      "description": "FitSphere Store order with real payment status and seller-provided fulfillment tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "vendorId": { "type": "string" },
+        "vendorOwnerUid": { "type": "string" },
+        "vendorName": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotalInr": { "type": "integer" },
+        "discountInr": { "type": "integer" },
+        "deliveryFeeInr": { "type": "integer" },
+        "totalInr": { "type": "integer" },
+        "couponCode": { "type": "string" },
+        "addressSummary": { "type": "string" },
+        "city": { "type": "string" },
+        "pincode": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["cod", "razorpay"] },
+        "paymentStatus": { "type": "string", "enum": ["pending_cod", "paid", "refunded"] },
+        "paymentReference": { "type": "string" },
+        "status": { "type": "string", "enum": ["placed", "confirmed", "preparing", "dispatched", "out_for_delivery", "delivered", "cancelled", "returned"] },
+        "carrierName": { "type": "string" },
+        "trackingCode": { "type": "string" },
+        "trackingNote": { "type": "string" },
+        "estimatedDelivery": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "vendorId", "vendorOwnerUid", "vendorName", "items", "subtotalInr", "discountInr", "deliveryFeeInr", "totalInr", "addressSummary", "city", "pincode", "paymentMethod", "paymentStatus", "status", "dateKey", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user fitness profile, blueprint, and progression."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "User workout history and scheduled sessions."
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": { "$ref": "#/entities/MealLog" },
+      "description": "User meal and protein shake nutrition logs."
+    },
+    "/users/{userId}/dailyLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyLog" },
+      "description": "Daily hydration, readiness, weight, and completed habit IDs keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/HabitItem" },
+      "description": "User daily wellness habits."
+    },
+    "/users/{userId}/personalRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/PersonalRecord" },
+      "description": "User personal fitness records."
+    },
+    "/users/{userId}/savedRecipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/SavedRecipe" },
+      "description": "User saved and AI-generated high-protein recipes."
+    },
+    "/users/{userId}/cart/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "User shopping cart line items."
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/DeliveryAddress" },
+      "description": "Private user delivery addresses."
+    },
+    "/users/{userId}/storeFavorites/{favoriteId}": {
+      "schema": { "$ref": "#/entities/StoreFavorite" },
+      "description": "User saved favorite products, meals, and bundles."
+    },
+    "/users/{userId}/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/StoreSubscription" },
+      "description": "User repeat-order schedules and subscriptions."
+    },
+    "/arena_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/ArenaProfile" },
+      "description": "Opt-in public leaderboard entries without PII."
+    },
+    "/store_vendors/{vendorId}": {
+      "schema": { "$ref": "#/entities/StoreVendor" },
+      "description": "FitSphere Store vendors and kitchen partners."
+    },
+    "/store_products/{productId}": {
+      "schema": { "$ref": "#/entities/StoreProduct" },
+      "description": "FitSphere Store protein supplements and nutrition accessories."
+    },
+    "/store_products/{productId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/StoreReview" },
+      "description": "Customer reviews for store products."
+    },
+    "/store_meals/{mealId}": {
+      "schema": { "$ref": "#/entities/StoreMeal" },
+      "description": "FitSphere Store healthy meal ordering catalog."
+    },
+    "/store_meals/{mealId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/StoreReview" },
+      "description": "Customer reviews for store meals."
+    },
+    "/store_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/StoreOrder" },
+      "description": "FitSphere Store orders shared strictly between buyer, assigned vendor, and admin."
+    }
+  }
+}

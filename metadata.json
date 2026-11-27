@@ -1,0 +1,6 @@
+{
+  "name": "FitSphere AI",
+  "description": "AI-powered personal fitness coach, workout planner, nutrition & protein intelligence, smart recovery hub, and gamified wellness companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
